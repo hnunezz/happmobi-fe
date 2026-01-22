@@ -16,7 +16,7 @@ export class AdvancedFiltersComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   close = output();
-  search = output();
+  searchChange = output<{ body: IFilter[]; engine: IFilter[]; seat: IFilter[] }>();
 
   bodys = signal<IFilter[]>([]);
   engines = signal<IFilter[]>([]);
@@ -31,6 +31,16 @@ export class AdvancedFiltersComponent implements OnInit {
     this.bodys().forEach(type => type.active = false);
     this.engines().forEach(engine => engine.active = false);
     this.seats().forEach(seat => seat.active = false);
+  }
+
+  search() {
+    this.searchChange.emit({
+      body: this.bodys().filter(type => type.active),
+      engine: this.engines().filter(engine => engine.active),
+      seat: this.seats().filter(seat => seat.active)
+    });
+
+    this.close.emit();
   }
 
   private loadFilters() {

@@ -1,5 +1,5 @@
 @if (showAdvancedFilters()) {
-<app-advanced-filters (close)="showAdvancedFilters.set(false)" />
+<app-advanced-filters (close)="showAdvancedFilters.set(false)" (searchChange)="advancedFiltersChange.emit($event)" />
 }
 <div class="filters">
   <div class="search-filter">

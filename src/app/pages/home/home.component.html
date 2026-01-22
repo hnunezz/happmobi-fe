@@ -10,7 +10,7 @@
         <span class="user-name">Olá, Marcos Silva</span>
       </div>
 
-      <app-filters [(search)]="search" />
+      <app-filters [(search)]="search" (advancedFiltersChange)="setAdvancedFilters($event)" />
     </header>
 
     <app-last-reservations [lastReservations]="filteredLastReservations()" [loading]="loading()"
