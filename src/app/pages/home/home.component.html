@@ -1,0 +1,21 @@
+<main>
+  <div class="content">
+    <div class="background-image"></div>
+    <header>
+      <div class="user">
+        <div class="user-image">
+          <img src="assets/images/person.png" alt="User">
+        </div>
+
+        <span class="user-name">Olá, Marcos Silva</span>
+      </div>
+
+      <app-filters [(search)]="search" />
+    </header>
+
+    <app-last-reservations [lastReservations]="filteredLastReservations()" [loading]="loading()"
+      (clearFilters)="clearFilters()" />
+  </div>
+
+  <app-navigation />
+</main>

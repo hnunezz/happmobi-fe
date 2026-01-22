@@ -1,0 +1,105 @@
+<section class="advanced-filters">
+  <header>
+    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M21.7822 21.7825C21.3812 22.1836 20.7796 22.1836 20.3787 21.7825L14.6637 16.0676C11.1044 18.925 5.94047 18.6744 2.63198 15.4159C-0.877325 11.9066 -0.877325 6.19137 2.63198 2.63198C6.14128 -0.877328 11.8565 -0.877328 15.4159 2.63198C18.7246 5.94072 18.9252 11.1043 16.0675 14.6637L21.7825 20.3787C22.1836 20.7796 22.1833 21.4316 21.7822 21.7825ZM14.0118 4.0861C11.2547 1.32894 6.84277 1.32894 4.08585 4.0861C1.32868 6.84326 1.32868 11.2551 4.08585 14.0121C6.84301 16.7692 11.2549 16.7692 14.0118 14.0121C16.7692 11.2549 16.7692 6.84349 14.0118 4.0861Z"
+        fill="#C61D35" />
+    </svg>
+
+
+    <span>BUSCA</span>
+  </header>
+
+  <div class="actions">
+    <span (click)="close.emit()">CANCELAR</span>
+    <span>FILTROS</span>
+    <span (click)="clear()">LIMPAR</span>
+  </div>
+
+  <div class="content">
+    <details class="tipo-carroceria" open>
+      <summary class="header">
+        <span>Tipos de carrocerias</span>
+
+        <svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.60208 1.64294L1.88052 9.63837L0.526153 8.00897L7.92142 0.0377196L9.60208 1.64294Z"
+            fill="#C61D35" />
+          <path d="M2.15771 6.3978L9.25366 14.8155L7.86312 16.3621L0.563476 7.93539L2.15771 6.3978Z" fill="#C61D35" />
+        </svg>
+
+      </summary>
+
+      <div class="grid">
+        @if (loading()) {
+        <div class="loading">
+          <span>Carregando...</span>
+        </div>
+        } @else {
+        @for (type of bodys(); track type.value) {
+        <label class="item">
+          <input type="checkbox" [checked]="type.active" (change)="type.active = !type.active">
+          <span class="checked"></span>
+          <span>{{ type.value }}</span>
+        </label>
+        }
+        }
+      </div>
+    </details>
+
+    <details class="tipo-motor" open>
+      <summary class="header">
+        <span>Tipos de motores</span>
+
+        <svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.60208 1.64294L1.88052 9.63837L0.526153 8.00897L7.92142 0.0377196L9.60208 1.64294Z"
+            fill="#C61D35" />
+          <path d="M2.15771 6.3978L9.25366 14.8155L7.86312 16.3621L0.563476 7.93539L2.15771 6.3978Z" fill="#C61D35" />
+        </svg>
+      </summary>
+
+      @if (loading()) {
+      <div class="loading">
+        <span>Carregando...</span>
+      </div>
+      } @else {
+      <div class="cards-list">
+        @for (engine of engines(); track engine.value) {
+        <span class="card" [ngClass]="{'active': engine.active}" (click)="engine.active = !engine.active">
+          Motor {{ engine.value }}
+        </span>
+        }
+      </div>
+      }
+    </details>
+
+    <details class="quantidade-lugares" open>
+      <summary class="header">
+        <span>Quantidade de lugares</span>
+
+        <svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.60208 1.64294L1.88052 9.63837L0.526153 8.00897L7.92142 0.0377196L9.60208 1.64294Z"
+            fill="#C61D35" />
+          <path d="M2.15771 6.3978L9.25366 14.8155L7.86312 16.3621L0.563476 7.93539L2.15771 6.3978Z" fill="#C61D35" />
+        </svg>
+      </summary>
+
+      <div class="cards-list sm">
+        @if (loading()) {
+        <div class="loading">
+          <span>Carregando...</span>
+        </div>
+        } @else {
+        @for (seat of seats(); track seat.value) {
+        <span class="card" [ngClass]="{'active': seat.active}" (click)="seat.active = !seat.active">
+          {{ seat.value }}
+        </span>
+        }
+        }
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    <app-button label="APLICAR FILTRO" (onClick)="search.emit()" />
+  </footer>
+</section>

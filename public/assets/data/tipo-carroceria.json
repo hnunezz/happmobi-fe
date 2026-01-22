@@ -1,0 +1,66 @@
+[
+  {
+    "value": "Hatch compacto",
+    "active": false
+  },
+  {
+    "value": "Hatch médio",
+    "active": false
+  },
+  {
+    "value": "SUV compacto",
+    "active": false
+  },
+  {
+    "value": "SUV médio",
+    "active": false
+  },
+  {
+    "value": "SUV grande",
+    "active": false
+  },
+  {
+    "value": "Crossover",
+    "active": false
+  },
+  {
+    "value": "Coupé",
+    "active": false
+  },
+  {
+    "value": "Picape leve",
+    "active": false
+  },
+  {
+    "value": "Picape leve–média",
+    "active": false
+  },
+  {
+    "value": "Picape média",
+    "active": false
+  },
+  {
+    "value": "Sedan Compacto",
+    "active": false
+  },
+  {
+    " value": "Sedan Médio",
+    "active": false
+  },
+  {
+    "value": "Sedan Grande",
+    "active": false
+  },
+  {
+    "value": "Minivan/monovolume",
+    "active": false
+  },
+  {
+    "value": "Utilitário leve",
+    "active": false
+  },
+  {
+    "value": "Utilitário",
+    "active": false
+  }
+]

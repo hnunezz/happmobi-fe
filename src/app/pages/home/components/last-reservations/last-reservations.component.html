@@ -1,0 +1,33 @@
+<section>
+  <b>Últimas reservas</b>
+
+  <div class="card-list">
+    @if (!loading()) {
+    @if (lastReservations().length > 0) {
+    @for (car of lastReservations(); track car.name) {
+    <div class="card">
+      <img [src]="'assets/images/carros/' + car.name + '.png'" alt="Carro">
+      <p>
+        <b>{{ car.name }} - {{ car.year }}</b>
+        <span>{{ car.type }}</span>
+        <span>Motor{{ car.engine }}</span>
+        <span>{{ car.size }} Lugares</span>
+      </p>
+    </div>
+    }
+    } @else {
+    <div class="empty">
+      <span>Nenhuma reserva encontrada :(
+        <a href="#" (click)="clearFilters.emit()">Limpar filtro</a>
+      </span>
+    </div>
+    }
+    } @else {
+    <div class="loading">
+      <span>Carregando reservas...</span>
+    </div>
+    }
+  </div>
+
+  <app-button label="Acessar por QR code" />
+</section>

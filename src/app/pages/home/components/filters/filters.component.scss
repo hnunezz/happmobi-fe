@@ -1,0 +1,32 @@
+.filters {
+  display: flex;
+  gap: 10px;
+
+  >div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    background: white;
+
+    padding: 0 10px;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  }
+
+  .search-filter {
+    width: 226px;
+    height: 56px;
+
+    input {
+      border: none;
+      outline: none;
+      width: 100%
+    }
+  }
+
+  .advanced-filter {
+    width: 114;
+    height: 55;
+  }
+
+}

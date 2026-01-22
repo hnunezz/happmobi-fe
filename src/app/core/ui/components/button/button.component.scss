@@ -1,0 +1,46 @@
+@mixin set-label-size($class, $size) {
+  button {
+    &.label-size-#{$class} {
+      font-size: $size;
+    }
+  }
+}
+
+@mixin set-color($class, $color) {
+  button {
+    &.button-color-#{$class} {
+      background-color: $color;
+    }
+  }
+}
+
+
+@include set-color('primary', #1D2B3A);
+@include set-color('secondary', #C61D35);
+
+@include set-label-size('md', 14px);
+@include set-label-size('lg', 20px);
+
+button {
+  width: 354px;
+  height: 59px;
+  border-radius: 32px;
+  color: #FFF;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0px;
+
+  &:hover,
+  &:active {
+    opacity: 0.8;
+  }
+
+  &.button-disabled {
+    opacity: 0;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+}

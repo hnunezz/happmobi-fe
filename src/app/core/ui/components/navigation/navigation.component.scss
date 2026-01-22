@@ -1,0 +1,38 @@
+nav {
+  box-shadow: 0px -1px 3px 0px #9494941A;
+  height: 98px;
+  background-color: #FFF;
+
+  ul {
+
+    >div {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100%;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+
+      span {
+        font-size: 10px;
+
+      }
+
+      &:first-child {
+        span {
+          color: #C61D35;
+        }
+      }
+    }
+
+  }
+}
